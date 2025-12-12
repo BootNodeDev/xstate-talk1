@@ -1,0 +1,33 @@
+{
+  "name": "xstate-wallet-example",
+  "version": "1.0.0",
+  "description": "XState v5 Wallet Connection Lifecycle Example",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "dev": "tsx --watch src/index.ts",
+    "test": "vitest",
+    "test:watch": "vitest --watch"
+  },
+  "keywords": [
+    "xstate",
+    "state-machine",
+    "wallet",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "xstate": "^5.22.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.17.2",
+    "tsx": "^4.7.1",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
+
+

@@ -17,6 +17,8 @@ The `WalletMachine` demonstrates:
 
 ```
 src/
+  __tests__/
+    utils.ts                  # Test utilities for state machine testing
   services/
     wallet/
       controllers/
@@ -24,6 +26,7 @@ src/
   xstate/
     wallet/
       walletMachine.ts         # XState v5 state machine definition
+      walletMachine.test.ts    # Comprehensive test suite
   index.ts                    # Main entry point with demonstration
 ```
 
@@ -47,6 +50,37 @@ Or build and run:
 npm run build
 npm start
 ```
+
+## Testing
+
+The project includes comprehensive tests using Vitest. The test suite uses a transition-based testing approach that tracks state transitions rather than relying on timeouts, making tests more reliable and maintainable.
+
+Run tests:
+
+```bash
+npm test
+```
+
+Run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+### Test Structure
+
+Tests are located in `src/xstate/wallet/walletMachine.test.ts` and cover:
+
+- **State Transitions**: Verifying correct state transitions for all events
+- **Hierarchical States**: Testing nested states within the `connected` parent state
+- **Global Transitions**: Testing that `SWITCH_CHAIN` can interrupt any child state
+- **Error Handling**: Testing error states and recovery
+- **Context Updates**: Verifying that context (address, chainId, balance) is updated correctly
+
+The test utilities in `src/__tests__/utils.ts` provide helpers for:
+- Creating and tracking state machine actors
+- Managing controllable promises for async operations
+- Extracting nested state values
 
 ## State Machine Overview
 
